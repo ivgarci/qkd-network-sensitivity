@@ -1,7 +1,10 @@
 # Geographical input data
 
-The analysis runs on two lists of municipality coordinates. They are **not
-distributed** with this repository; `fetch_data.py` rebuilds them.
+Two kinds of input: two lists of municipality coordinates, which are **not
+distributed** and which `fetch_data.py` rebuilds, and three published network
+topologies, which are included (last section).
+
+## Municipality coordinates
 
 ```
 python data/fetch_data.py
@@ -45,3 +48,18 @@ Ibarra), giving three candidate links of zero length. Their effect on the
 total-order indices is at most 0.0004 at the primary threshold. The
 coordinates are geocoder output for a place name, not official municipality
 centroids.
+
+## Topology Bench networks (included)
+
+`topobench_{sanet,iris,germany50}_{nodes,edges}.csv` are CSV exports, with the
+values unchanged, of `TOP_97_SANET.xlsx`, `TOP_51_IRIS.xlsx` and
+`TOP_37_GERMANY50.xlsx`.
+
+- Source: *Topology Bench: Systematic Graph Based Benchmarking for Optical
+  Networks*, v4, <https://doi.org/10.5281/zenodo.13921775>, `real_topologies.zip`,
+  MD5 `bcb92010a9116f575851781436528eb0`.
+- Licence: CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). The MIT
+  licence of the code does not apply to these files.
+- `Computed Length (km)` is not a measured fibre length. The study does not use
+  it: great-circle lengths are recomputed from the coordinates for every
+  network, so the link lengths are estimates.
